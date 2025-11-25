@@ -1,0 +1,83 @@
+[
+  {
+    "id": "cbf55066-c76c-4b47-9605-351265df5aa9",
+    "nombre": "Administrador General",
+    "email": "admin@demo.com",
+    "password": "1234",
+    "rol": "administrador",
+    "sesion_activa": false,
+    "type": "Administrador"
+  },
+  {
+    "id": "1a69749e-8c73-4376-8216-f5e419e1c70b",
+    "nombre": "Alumno Demo",
+    "email": "alumno1@demo.com",
+    "password": "1234",
+    "rol": "alumno",
+    "sesion_activa": false,
+    "type": "Alumno",
+    "materiasInscripto": [
+      "92c337ac-b1c2-49bd-88bc-56a7dea5526b",
+      "f2cea8dd-9842-4e63-ac74-144b9112e15d"
+    ],
+    "examenesInscripto": [
+      "10c415c8-8def-4521-81be-2a6f63f6391e",
+      "be0bd24f-42f5-426a-a98d-86276d6c4753"
+    ],
+    "plan_id": "a37c5b2b-efe3-4873-88aa-d88e512ef569",
+    "cohorte_id": "32017e88-01f5-4fa2-9591-2620db0d4498"
+  },
+  {
+    "id": "40f1affe-c7fa-4ddc-bdae-83ee4541d1c9",
+    "nombre": "Docente Demo",
+    "email": "docente1@demo.com",
+    "password": "1234",
+    "rol": "docente",
+    "sesion_activa": false,
+    "type": "Docente",
+    "materiasAsignadas": []
+  },
+  {
+    "id": "ae3288c6-31d0-4a5d-a14a-fddfc02ee145",
+    "nombre": "hola",
+    "email": "hola@gmail.com",
+    "password": "hola",
+    "rol": "alumno",
+    "sesion_activa": false,
+    "type": "Alumno",
+    "materiasInscripto": [],
+    "examenesInscripto": [
+      "10c415c8-8def-4521-81be-2a6f63f6391e"
+    ],
+    "plan_id": "a37c5b2b-efe3-4873-88aa-d88e512ef569",
+    "cohorte_id": "32017e88-01f5-4fa2-9591-2620db0d4498"
+  },
+  {
+    "id": "5954a29e-84a7-44ac-b97b-c4603fad3bda",
+    "nombre": "asd",
+    "email": "asd@gmail.com",
+    "password": "1234",
+    "rol": "alumno",
+    "sesion_activa": false,
+    "type": "Alumno",
+    "materiasInscripto": [],
+    "examenesInscripto": [],
+    "plan_id": null,
+    "cohorte_id": null
+  },
+  {
+    "id": "5802d6c8-5394-4ca7-8e37-ac3935bc8300",
+    "nombre": "Lucas aguero",
+    "email": "lucas.aguero@comunidad.ub.edu.ar",
+    "password": "1234",
+    "rol": "alumno",
+    "sesion_activa": false,
+    "type": "Alumno",
+    "materiasInscripto": [],
+    "examenesInscripto": [
+      "3054cf37-526b-4e33-9696-40d6094e4f79"
+    ],
+    "plan_id": "f4a9bdd8-57d5-4352-9665-a81580977e45",
+    "cohorte_id": "175697ae-ee9e-4398-9162-3c0f9c1a3867"
+  }
+]

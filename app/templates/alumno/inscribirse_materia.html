@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Inscripcion a materia{% endblock %}
+{% block content %}
+<section class="card form-card">
+  <header class="card__header">
+    <div class="card__icon card__icon--gradient">
+      <i class="fas fa-book-open"></i>
+    </div>
+    <div>
+      <h2>Inscripcion a materias</h2>
+      {% if plan %}
+      <p>Plan asignado: <strong>{{ plan.nombre }}</strong>. Elige una materia disponible.</p>
+      {% else %}
+      <p>No tenes un plan asignado actualmente. Contacta a administracion.</p>
+      {% endif %}
+    </div>
+  </header>
+  <form method="post" action="{{ request.url.path }}" class="form" data-loading="true">
+    <div class="form-grid">
+      <div class="form-group form-group--full">
+        <label for="materia_id"><i class="fas fa-list-check"></i> Materia disponible</label>
+        <select id="materia_id" name="materia_id" required {% if not materias %}disabled{% endif %}>
+          {% if materias %}
+          <option value="">Seleccionar materia...</option>
+          {% for materia in materias %}
+          <option value="{{ materia.id }}">{{ materia.nombre }} ({{ materia.codigo }})</option>
+          {% endfor %}
+          {% else %}
+          <option value="">No hay materias disponibles</option>
+          {% endif %}
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" {% if not materias %}disabled{% endif %}>
+        <i class="fas fa-check-circle"></i>
+        Confirmar inscripcion
+      </button>
+    </div>
+  </form>
+</section>
+<section class="card info-card">
+  <h3>Materias inscriptas</h3>
+  {% if materias_inscriptas %}
+  <div class="info-card__body">
+    {% for materia in materias_inscriptas %}
+    <article class="exam-detail">
+      <h4>{{ materia.nombre }}</h4>
+      <p><strong>Codigo:</strong> {{ materia.codigo }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-state">Todavia no te inscribiste a ninguna materia.</p>
+  {% endif %}
+</section>
+{% endblock %}

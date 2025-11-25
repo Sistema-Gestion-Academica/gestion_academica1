@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Crear curso{% endblock %}
+{% block content %}
+<section class="card form-card">
+  <header class="card__header">
+    <div class="card__icon">
+      <i class="fas fa-chalkboard-teacher"></i>
+    </div>
+    <div>
+      <h2>Configurar un nuevo curso</h2>
+      <p>Define materia, cohorte y docente responsable del dictado.</p>
+    </div>
+  </header>
+  <form method="post" action="{{ request.url.path }}" class="form" data-loading="true">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="nombre"><i class="fas fa-pen-to-square"></i> Nombre del curso</label>
+        <input id="nombre" type="text" name="nombre" placeholder="Ej. Curso Algoritmos - Turno Noche" required />
+      </div>
+      <div class="form-group">
+        <label for="materia_id"><i class="fas fa-book-open"></i> Materia</label>
+        <select id="materia_id" name="materia_id" required>
+          <option value="">Elegir materia...</option>
+          {% for materia in materias %}
+          <option value="{{ materia.id }}">{{ materia.nombre }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="cohorte_id"><i class="fas fa-users-line"></i> Cohorte</label>
+        <select id="cohorte_id" name="cohorte_id">
+          <option value="">Sin cohorte asignada</option>
+          {% for cohorte in cohortes %}
+          <option value="{{ cohorte.id }}">{{ cohorte.nombre }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="docente_id"><i class="fas fa-chalkboard-user"></i> Docente</label>
+        <select id="docente_id" name="docente_id">
+          <option value="">Seleccionar docente...</option>
+          {% for docente in docentes %}
+          <option value="{{ docente.id }}">{{ docente.nombre }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <i class="fas fa-circle-plus"></i>
+        Crear curso
+      </button>
+    </div>
+  </form>
+</section>
+<section class="card info-card">
+  <header class="card__header">
+    <div class="card__icon">
+      <i class="fas fa-magnifying-glass"></i>
+    </div>
+    <div>
+      <h2>Buscar cursos existentes</h2>
+      <p>Consulta los datos de los cursos que ya fueron creados.</p>
+    </div>
+  </header>
+  {% if cursos %}
+  <div class="form-group form-group--full">
+    <input
+      id="courseSearch"
+      type="search"
+      class="student-picker__search"
+      placeholder="Filtrar por nombre de curso, materia, cohorte o docente"
+    />
+  </div>
+  <div class="info-card__body" id="courseList">
+    {% for curso in cursos %}
+    <article
+      class="course-card exam-detail"
+      data-course-name="{{ curso.nombre | lower }}"
+      data-course-materia="{{ curso.materia_nombre | lower }}"
+      data-course-cohorte="{{ curso.cohorte_nombre | lower }}"
+      data-course-docente="{{ curso.docente_nombre | lower }}"
+    >
+      <h4>{{ curso.nombre }}</h4>
+      <p><strong>Materia:</strong> {{ curso.materia_nombre }}</p>
+      <p><strong>Cohorte:</strong> {{ curso.cohorte_nombre }}</p>
+      <p><strong>Docente:</strong> {{ curso.docente_nombre }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-state">Todavia no se registraron cursos.</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const courseSearch = document.getElementById("courseSearch");
+    if (!courseSearch) {
+      return;
+    }
+    courseSearch.addEventListener("input", (event) => {
+      const term = ((event.target && event.target.value) || "").toLowerCase();
+      document.querySelectorAll(".course-card").forEach((card) => {
+        const name = (card.dataset.courseName || "").toLowerCase();
+        const materia = (card.dataset.courseMateria || "").toLowerCase();
+        const cohorte = (card.dataset.courseCohorte || "").toLowerCase();
+        const docente = (card.dataset.courseDocente || "").toLowerCase();
+        const matches = [name, materia, cohorte, docente].some((value) =>
+          value.includes(term)
+        );
+        card.style.display = matches ? "" : "none";
+      });
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Inscripcion a examen{% endblock %}
+{% block content %}
+<section class="card form-card">
+  <header class="card__header">
+    <div class="card__icon card__icon--gradient">
+      <i class="fas fa-file-alt"></i>
+    </div>
+    <div>
+      <h2>Inscribite al proximo examen</h2>
+      <p>Selecciona fecha y materia para confirmar tu asistencia.</p>
+    </div>
+  </header>
+  <form method="post" action="{{ request.url.path }}" class="form" data-loading="true">
+    <div class="form-grid">
+      <div class="form-group form-group--full">
+        <label for="examen_id"><i class="fas fa-calendar"></i> Examen disponible</label>
+        <select id="examen_id" name="examen_id" required>
+          <option value="">Elegir examen...</option>
+          {% for detalle in examenes_detalle %}
+          <option value="{{ detalle.examen.id }}">
+            {{ detalle.examen.nombre }} - {{ detalle.materia_nombre }} - {{ detalle.examen.fecha }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <i class="fas fa-clipboard-check"></i>
+        Confirmar inscripcion
+      </button>
+    </div>
+  </form>
+</section>
+{% if toast_success %}
+<div class="toast toast--success" id="toastSuccess">
+  <i class="fas fa-circle-check"></i>
+  <span>{{ toast_success }}</span>
+</div>
+{% endif %}
+{% if examenes_detalle %}
+<section class="card info-card">
+  <h3>Detalle de examenes disponibles</h3>
+  <div class="info-card__body">
+    {% for detalle in examenes_detalle %}
+    <details class="exam-accordion">
+      <summary>
+        <span class="exam-accordion__title">{{ detalle.examen.nombre }}</span>
+        <span class="exam-accordion__meta">{{ detalle.materia_nombre }} - {{ detalle.examen.fecha }}</span>
+      </summary>
+      <div class="exam-detail">
+        <p><strong>Materia:</strong> {{ detalle.materia_nombre }}</p>
+        {% if detalle.curso_nombre %}
+        <p><strong>Curso:</strong> {{ detalle.curso_nombre }}</p>
+        {% endif %}
+        <p><strong>Fecha:</strong> {{ detalle.examen.fecha }}</p>
+        <p>
+          <strong>Correlativas:</strong>
+          {% if detalle.correlativas %}
+            {{ detalle.correlativas | join(", ") }}
+          {% else %}
+            Sin correlativas obligatorias
+          {% endif %}
+        </p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<p class="empty-state">No hay examenes disponibles en este momento.</p>
+{% endif %}
+<section class="card info-card">
+  <h3>Mis examenes</h3>
+  {% if examenes_inscriptos %}
+  <div class="info-card__body">
+    {% for detalle in examenes_inscriptos %}
+    <article class="exam-detail">
+      <h4>{{ detalle.examen.nombre }}</h4>
+      <p><strong>Materia:</strong> {{ detalle.materia_nombre }}</p>
+      {% if detalle.curso_nombre %}
+      <p><strong>Curso:</strong> {{ detalle.curso_nombre }}</p>
+      {% endif %}
+      <p><strong>Fecha:</strong> {{ detalle.examen.fecha }}</p>
+      {% if detalle.es_pasado %}
+      <p><strong>Estado:</strong> Ya paso este examen.</p>
+      {% else %}
+      <p><strong>Estado:</strong> Pendiente de rendir.</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-state">Todavia no te inscribiste a ningun examen.</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const toast = document.getElementById("toastSuccess");
+    if (toast) {
+      setTimeout(() => {
+        toast.classList.add("toast--hide");
+      }, 2500);
+      setTimeout(() => {
+        toast.remove();
+      }, 3200);
+    }
+  });
+</script>
+{% endblock %}
